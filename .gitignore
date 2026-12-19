@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# 数据与密钥
+data/
+*.db
+*.sqlite3
+.env
+.env.*
+!.env.example
+
+# 前端
+node_modules/
+dist/
+
+# 本地运行产物
+*.log
+.gpt_session_id
+
+# 工具缓存与本地产物
+.coverage
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# 测试临时目录与工作区临时产物（pytest --basetemp 与 Hermes 验收/调试产物）
+.pytest_tmp/
+.pytest_tmp*/
+.tmp/
+.tmp-*/
+.tmp-pytest-card*/
+# 前端测试覆盖率产物（vitest reportsDirectory 指向 frontend/coverage）
+frontend/coverage/
+project/outputs/待审核/*/派工/logs/basetemp-*/

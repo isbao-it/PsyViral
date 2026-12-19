@@ -1,0 +1,121 @@
+/*
+ * 设计令牌的唯一来源（13a 裁决 D6，13d 裁决 D4/D8 扩展）。
+ * 组件只允许引用 var(--...)，禁止出现 #hex / rgb() / hsl() 字面量；
+ * 13d 起三栏 surface、分隔条与面板宽度尺寸也全部收敛到这里，
+ * JS 通过计算样式读取 min/ratio/热区，不得另写第二套尺寸事实。
+ * 基准色与视觉语言取自 sketches/13-frontend/005-layout-v2/index.html：
+ * 改这里的值会同时改所有页面的观感，改错会立刻破坏对比度与层级。
+ */
+:root {
+  /* 颜色：语义名 -> 基准值 */
+  --color-bg: #fbfbf9;
+  --color-panel: #ffffff;
+  --color-panel-soft: #fcfcfb;
+  --color-ink: #14161a;
+  /* 弱文替换 13a 的 #6b7280：左栏改成较深暖灰后，旧值在其上只有 4.1:1，不达 4.5:1 */
+  --color-muted: #5f6670;
+  --color-line: #e6e5e0;
+  --color-line-strong: #c9d3dd;
+  --color-accent: #1f4d7a;
+  --color-accent-strong: #17395c;
+  --color-accent-soft: #eef3f8;
+  --color-accent-line: #cfe0ef;
+  --color-on-accent: #ffffff;
+  --color-success: #2f7d4f;
+  --color-warning: #a8621a;
+  --color-hot: #c2410c;
+  --color-hover: #f4f4f1;
+  --color-hover-soft: #f2f2ee;
+  --color-chip: #fafaf8;
+  --color-hint-bg: #fdf6e9;
+  --color-hint-line: #f0e0c0;
+  --color-hint-ink: #8a5a12;
+  --color-overlay: rgba(20, 22, 26, 0.42);
+  --color-muted-line: #eceef0;
+
+  /*
+   * 13d 三栏分区 surface（裁决 D4 逐字冻结）：
+   * 左暖灰 / 中纯白 / 右浅米，栏内卡片再各分一档，让“这是哪一块”一眼可辨；
+   * 边框与阴影只作辅助，不得当作唯一分区手段。
+   * 正文 #14161a 在三档上对比度 14.28:1 / 18.11:1 / 16.38:1，
+   * 弱文 #5f6670 为 4.57:1 / 5.80:1 / 5.24:1，均 ≥4.5:1。
+   */
+  --color-surface-left: #e8e4dc;
+  --color-surface-center: #ffffff;
+  --color-surface-right: #fff2dc;
+  --color-surface-left-card: #f7f4ee;
+  --color-surface-center-card: #f3f6fa;
+  --color-surface-right-card: #fffdfa;
+
+  /* 13d 分隔条三态（裁决 D4） */
+  --color-separator: #c6c0b6;
+  --color-separator-hover: #7ea6cd;
+  --color-separator-active: #1f4d7a;
+
+  /* 间距：4px 基线 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+
+  /* 圆角 */
+  --radius-xs: 3px;
+  --radius-sm: 7px;
+  --radius-md: 8px;
+  --radius-lg: 9px;
+  --radius-xl: 10px;
+  --radius-2xl: 14px;
+  --radius-pill: 999px;
+
+  /* 字号 */
+  --font-11: 11px;
+  --font-12: 12px;
+  --font-13: 13px;
+  --font-14: 14px;
+  --font-15: 15px;
+  --font-19: 19px;
+  --font-22: 22px;
+
+  /* 阴影 */
+  --shadow-modal: 0 24px 60px rgba(0, 0, 0, 0.18);
+  --shadow-card: 0 1px 2px rgba(20, 22, 26, 0.06);
+
+  /* 层级：模态 < 提示；13d 移除顶栏后 --z-header 不再有消费者，保留值避免影响已冻结的 13a 契约 */
+  --z-header: 10;
+  --z-modal: 100;
+  --z-toast: 200;
+
+  /*
+   * 13d 面板宽度契约（裁决 D5/D8）——尺寸的单一来源。
+   * 默认值是 CSS 首屏用的 clamp/minmax；JS 只读 min / ratio / 热区，
+   * 并从 default 表达式里取首选比例换算初始宽度，不复制 200/360/0.45/12。
+   */
+  --panel-left-default: clamp(200px, 22vw, 45vw);
+  --panel-center-default: minmax(360px, 1fr);
+  --panel-right-default: clamp(200px, 22vw, 45vw);
+  --panel-left-min: 200px;
+  --panel-center-min: 360px;
+  /* 13d-R02：右栏最小必须同步降到 200px（与左栏一致）——右栏默认 22vw（1440 下 317px）若小于最小宽度会被钳制回最小值，"左右默认等宽"就做不到。 */
+  --panel-right-min: 200px;
+  --panel-side-max-ratio: 0.45;
+  --panel-separator-line-width: 2px;
+  --panel-separator-hit-width: 12px;
+
+  --modal-max-width: 32.5rem;
+
+  /*
+   * 13b 创作状态色（裁决 §12：颜色只进 tokens）。
+   * 消息气泡、危险/失败、保存状态三类语义在此收口：
+   * 组件里出现第二套色值就会与 13a/13d 的对比度结论漂移，改这里会同时改所有创作页观感。
+   */
+  --color-msg-user: #e8f0f8;
+  --color-msg-ai: #f7f4ee;
+  --color-danger: #b23b2e;
+  --color-danger-soft: #fdecea;
+  --color-danger-line: #f0c4bd;
+  --color-status-pending: #a8621a;
+  --color-status-pending-soft: #fdf6e9;
+  --color-status-ok: #2f7d4f;
+}

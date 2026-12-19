@@ -1,0 +1,1877 @@
+{
+  "source": "用户终审批准的卡02b任务卡§2.2-2.5、测试卡§2.1/§4及架构§9.8.6；本文件由卡面静态清单冻结，未读取ORM或迁移反射结果。",
+  "group_a": [
+    "psych_terms",
+    "psych_synonyms",
+    "term_clusters",
+    "term_cluster_members",
+    "weekly_lexicon_runs",
+    "raw_term_extractions",
+    "term_frequency_snapshots",
+    "lexicon_candidates",
+    "lexicon_reviews"
+  ],
+  "group_b": [
+    "weekly_run_inputs",
+    "contribution_sets",
+    "statistics_sets",
+    "statistics_set_cases",
+    "statistics_set_snapshots",
+    "frequency_contributions"
+  ],
+  "final_tables": [
+    "video_cases",
+    "video_tags",
+    "video_comments",
+    "transcript_segments",
+    "case_analyses",
+    "content_categories",
+    "case_categories",
+    "case_term_labels",
+    "case_revisions",
+    "chat_sessions",
+    "chat_messages",
+    "script_documents",
+    "script_versions",
+    "ai_proposals",
+    "proposal_decisions",
+    "scoring_runs",
+    "scoring_items",
+    "job_runs",
+    "job_steps",
+    "model_calls",
+    "quality_metrics",
+    "users",
+    "guest_devices",
+    "usage_events",
+    "usage_daily",
+    "psych_terms",
+    "psych_synonyms",
+    "term_clusters",
+    "term_cluster_members",
+    "weekly_lexicon_runs",
+    "raw_term_extractions",
+    "term_frequency_snapshots",
+    "lexicon_candidates",
+    "lexicon_reviews",
+    "weekly_run_inputs",
+    "contribution_sets",
+    "statistics_sets",
+    "statistics_set_cases",
+    "statistics_set_snapshots",
+    "frequency_contributions"
+  ],
+  "counts": {
+    "own_objects": 87,
+    "migration_objects": 90,
+    "final_objects": 206,
+    "truncated_names": 8
+  },
+  "tables": {
+    "psych_terms": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "canonical_name",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "normalized_name",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "definition",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "status",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "source",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "cluster_id",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "approved_at",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "approved_by",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "TEXT",
+          "nullable": false,
+          "default": "(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))"
+        }
+      ],
+      "PRIMARY KEY": [
+        {
+          "canonical": "pk_psych_terms",
+          "physical": "pk_psych_terms",
+          "columns": [
+            "id"
+          ]
+        }
+      ],
+      "UNIQUE": [
+        {
+          "canonical": "uq_psych_terms_normalized_name",
+          "physical": "uq_psych_terms_normalized_name",
+          "columns": [
+            "normalized_name"
+          ]
+        }
+      ],
+      "INDEX": [],
+      "CHECK": [
+        {
+          "canonical": "ck_psych_terms_status_values",
+          "physical": "ck_psych_terms_status_values",
+          "expression": "status IN ('CANDIDATE','ACTIVE','REJECTED','MERGED')"
+        },
+        {
+          "canonical": "ck_psych_terms_source_values",
+          "physical": "ck_psych_terms_source_values",
+          "expression": "source IN ('SEED','REVIEW')"
+        },
+        {
+          "canonical": "ck_psych_terms_active_approved",
+          "physical": "ck_psych_terms_active_approved",
+          "expression": "status <> 'ACTIVE' OR (approved_at IS NOT NULL AND approved_by IS NOT NULL)"
+        }
+      ],
+      "FOREIGN KEY": [
+        {
+          "canonical": "fk_psych_terms_cluster_id_term_clusters",
+          "physical": "fk_psych_terms_cluster_id_term_clusters",
+          "columns": [
+            "cluster_id"
+          ],
+          "parent": "term_clusters",
+          "remote_columns": [
+            "id"
+          ],
+          "ondelete": "RESTRICT"
+        },
+        {
+          "canonical": "fk_psych_terms_approved_by_users",
+          "physical": "fk_psych_terms_approved_by_users",
+          "columns": [
+            "approved_by"
+          ],
+          "parent": "users",
+          "remote_columns": [
+            "id"
+          ],
+          "ondelete": "RESTRICT"
+        }
+      ]
+    },
+    "psych_synonyms": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "term_id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "alias",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "normalized_alias",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "TEXT",
+          "nullable": false,
+          "default": "(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))"
+        }
+      ],
+      "PRIMARY KEY": [
+        {
+          "canonical": "pk_psych_synonyms",
+          "physical": "pk_psych_synonyms",
+          "columns": [
+            "id"
+          ]
+        }
+      ],
+      "UNIQUE": [
+        {
+          "canonical": "uq_psych_synonyms_normalized_alias",
+          "physical": "uq_psych_synonyms_normalized_alias",
+          "columns": [
+            "normalized_alias"
+          ]
+        }
+      ],
+      "INDEX": [
+        {
+          "canonical": "ix_psych_synonyms_term_id",
+          "physical": "ix_psych_synonyms_term_id",
+          "columns": [
+            "term_id"
+          ]
+        }
+      ],
+      "CHECK": [],
+      "FOREIGN KEY": [
+        {
+          "canonical": "fk_psych_synonyms_term_id_psych_terms",
+          "physical": "fk_psych_synonyms_term_id_psych_terms",
+          "columns": [
+            "term_id"
+          ],
+          "parent": "psych_terms",
+          "remote_columns": [
+            "id"
+          ],
+          "ondelete": "RESTRICT"
+        }
+      ]
+    },
+    "term_clusters": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "representative_name",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "normalized_key",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "linked_term_id",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "TEXT",
+          "nullable": false,
+          "default": "(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))"
+        },
+        {
+          "name": "updated_at",
+          "type": "TEXT",
+          "nullable": false,
+          "default": "(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))"
+        }
+      ],
+      "PRIMARY KEY": [
+        {
+          "canonical": "pk_term_clusters",
+          "physical": "pk_term_clusters",
+          "columns": [
+            "id"
+          ]
+        }
+      ],
+      "UNIQUE": [],
+      "INDEX": [],
+      "CHECK": [],
+      "FOREIGN KEY": [
+        {
+          "canonical": "fk_term_clusters_linked_term_id_psych_terms",
+          "physical": "fk_term_clusters_linked_term_id_psych_terms",
+          "columns": [
+            "linked_term_id"
+          ],
+          "parent": "psych_terms",
+          "remote_columns": [
+            "id"
+          ],
+          "ondelete": "RESTRICT"
+        }
+      ]
+    },
+    "term_cluster_members": {
+      "columns": [
+        {
+          "name": "cluster_id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "surface_form",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "normalized_form",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "merge_method",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "merge_confidence",
+          "type": "REAL",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "evidence_json",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        }
+      ],
+      "PRIMARY KEY": [
+        {
+          "canonical": "pk_term_cluster_members",
+          "physical": "pk_term_cluster_members",
+          "columns": [
+            "cluster_id",
+            "normalized_form"
+          ]
+        }
+      ],
+      "UNIQUE": [
+        {
+          "canonical": "uq_term_cluster_members_cluster_id_normalized_form",
+          "physical": "uq_term_cluster_members_cluster_id_normalized_form",
+          "columns": [
+            "cluster_id",
+            "normalized_form"
+          ]
+        }
+      ],
+      "INDEX": [],
+      "CHECK": [],
+      "FOREIGN KEY": [
+        {
+          "canonical": "fk_term_cluster_members_cluster_id_term_clusters",
+          "physical": "fk_term_cluster_members_cluster_id_term_clusters",
+          "columns": [
+            "cluster_id"
+          ],
+          "parent": "term_clusters",
+          "remote_columns": [
+            "id"
+          ],
+          "ondelete": "RESTRICT"
+        }
+      ]
+    },
+    "weekly_lexicon_runs": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "week_start",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "week_end",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "pipeline_version",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "status",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "source_case_count",
+          "type": "INTEGER",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "input_manifest_hash",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "input_locked_at",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "started_at",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "finished_at",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "error",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null
+        }
+      ],
+      "PRIMARY KEY": [
+        {
+          "canonical": "pk_weekly_lexicon_runs",
+          "physical": "pk_weekly_lexicon_runs",
+          "columns": [
+            "id"
+          ]
+        }
+      ],
+      "UNIQUE": [
+        {
+          "canonical": "uq_weekly_lexicon_runs_week_start_pipeline_version",
+          "physical": "uq_weekly_lexicon_runs_week_start_pipeline_version",
+          "columns": [
+            "week_start",
+            "pipeline_version"
+          ]
+        }
+      ],
+      "INDEX": [],
+      "CHECK": [
+        {
+          "canonical": "ck_weekly_lexicon_runs_status_values",
+          "physical": "ck_weekly_lexicon_runs_status_values",
+          "expression": "status IN ('PENDING','RUNNING','SUCCESS','FAILED')"
+        }
+      ],
+      "FOREIGN KEY": []
+    },
+    "raw_term_extractions": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "run_id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "case_id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "input_item_id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "surface_form",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "normalized_form",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "count",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "confidence",
+          "type": "REAL",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "evidence_json",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "model_call_id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        }
+      ],
+      "PRIMARY KEY": [
+        {
+          "canonical": "pk_raw_term_extractions",
+          "physical": "pk_raw_term_extractions",
+          "columns": [
+            "id"
+          ]
+        }
+      ],
+      "UNIQUE": [],
+      "INDEX": [
+        {
+          "canonical": "ix_raw_term_extractions_run_id_normalized_form",
+          "physical": "ix_raw_term_extractions_run_id_normalized_form",
+          "columns": [
+            "run_id",
+            "normalized_form"
+          ]
+        },
+        {
+          "canonical": "ix_raw_term_extractions_case_id",
+          "physical": "ix_raw_term_extractions_case_id",
+          "columns": [
+            "case_id"
+          ]
+        }
+      ],
+      "CHECK": [],
+      "FOREIGN KEY": [
+        {
+          "canonical": "fk_raw_term_extractions_run_id_weekly_lexicon_runs",
+          "physical": "fk_raw_term_extractions_run_id_weekly_lexicon_runs",
+          "columns": [
+            "run_id"
+          ],
+          "parent": "weekly_lexicon_runs",
+          "remote_columns": [
+            "id"
+          ],
+          "ondelete": "RESTRICT"
+        },
+        {
+          "canonical": "fk_raw_term_extractions_case_id_video_cases",
+          "physical": "fk_raw_term_extractions_case_id_video_cases",
+          "columns": [
+            "case_id"
+          ],
+          "parent": "video_cases",
+          "remote_columns": [
+            "id"
+          ],
+          "ondelete": "RESTRICT"
+        },
+        {
+          "canonical": "fk_raw_term_extractions_input_item_id_weekly_run_inputs",
+          "physical": "fk_raw_term_extractions_input_item_id_weekly_run_inputs",
+          "columns": [
+            "input_item_id"
+          ],
+          "parent": "weekly_run_inputs",
+          "remote_columns": [
+            "id"
+          ],
+          "ondelete": "RESTRICT"
+        },
+        {
+          "canonical": "fk_raw_term_extractions_model_call_id_model_calls",
+          "physical": "fk_raw_term_extractions_model_call_id_model_calls",
+          "columns": [
+            "model_call_id"
+          ],
+          "parent": "model_calls",
+          "remote_columns": [
+            "id"
+          ],
+          "ondelete": "RESTRICT"
+        },
+        {
+          "canonical": "fk_raw_term_extractions_input_item_id_run_id_case_id_weekly_run_inputs",
+          "physical": "fk_raw_term_extractions_input_item_id_run_id_c_90331b93c6f68932",
+          "columns": [
+            "input_item_id",
+            "run_id",
+            "case_id"
+          ],
+          "parent": "weekly_run_inputs",
+          "remote_columns": [
+            "id",
+            "run_id",
+            "case_id"
+          ],
+          "ondelete": "RESTRICT"
+        }
+      ]
+    },
+    "term_frequency_snapshots": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "cluster_id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "week_start",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "occurrence_count",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "document_count",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "representative_name",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "computed_at",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "stats_revision",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "eligibility_revision",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null
+        }
+      ],
+      "PRIMARY KEY": [
+        {
+          "canonical": "pk_term_frequency_snapshots",
+          "physical": "pk_term_frequency_snapshots",
+          "columns": [
+            "id"
+          ]
+        }
+      ],
+      "UNIQUE": [
+        {
+          "canonical": "uq_term_frequency_snapshots_cluster_id_week_start_stats_revision",
+          "physical": "uq_term_frequency_snapshots_cluster_id_week_st_1127c2eec88afa73",
+          "columns": [
+            "cluster_id",
+            "week_start",
+            "stats_revision"
+          ]
+        },
+        {
+          "canonical": "uq_term_frequency_snapshots_id_cluster_id_week_start",
+          "physical": "uq_term_frequency_snapshots_id_cluster_id_week_start",
+          "columns": [
+            "id",
+            "cluster_id",
+            "week_start"
+          ]
+        }
+      ],
+      "INDEX": [
+        {
+          "canonical": "ix_term_frequency_snapshots_week_start_cluster_id",
+          "physical": "ix_term_frequency_snapshots_week_start_cluster_id",
+          "columns": [
+            "week_start",
+            "cluster_id"
+          ]
+        }
+      ],
+      "CHECK": [],
+      "FOREIGN KEY": [
+        {
+          "canonical": "fk_term_frequency_snapshots_cluster_id_term_clusters",
+          "physical": "fk_term_frequency_snapshots_cluster_id_term_clusters",
+          "columns": [
+            "cluster_id"
+          ],
+          "parent": "term_clusters",
+          "remote_columns": [
+            "id"
+          ],
+          "ondelete": "RESTRICT"
+        }
+      ]
+    },
+    "lexicon_candidates": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "run_id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "cluster_id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "proposed_name",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "four_week_occurrences",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "four_week_documents",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "active_weeks",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "stability_score",
+          "type": "REAL",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "statistics_set_id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "supersedes_candidate_id",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "status",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "TEXT",
+          "nullable": false,
+          "default": "(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))"
+        }
+      ],
+      "PRIMARY KEY": [
+        {
+          "canonical": "pk_lexicon_candidates",
+          "physical": "pk_lexicon_candidates",
+          "columns": [
+            "id"
+          ]
+        }
+      ],
+      "UNIQUE": [
+        {
+          "canonical": "uq_lexicon_candidates_run_id_cluster_id_statistics_set_id",
+          "physical": "uq_lexicon_candidates_run_id_cluster_id_statistics_set_id",
+          "columns": [
+            "run_id",
+            "cluster_id",
+            "statistics_set_id"
+          ]
+        },
+        {
+          "canonical": "uq_lexicon_candidates_id_statistics_set_id",
+          "physical": "uq_lexicon_candidates_id_statistics_set_id",
+          "columns": [
+            "id",
+            "statistics_set_id"
+          ]
+        }
+      ],
+      "INDEX": [
+        {
+          "canonical": "ix_lexicon_candidates_status_created_at",
+          "physical": "ix_lexicon_candidates_status_created_at",
+          "columns": [
+            "status",
+            "created_at"
+          ]
+        }
+      ],
+      "CHECK": [
+        {
+          "canonical": "ck_lexicon_candidates_status_values",
+          "physical": "ck_lexicon_candidates_status_values",
+          "expression": "status IN ('PENDING','APPROVED','REJECTED','OBSERVING')"
+        }
+      ],
+      "FOREIGN KEY": [
+        {
+          "canonical": "fk_lexicon_candidates_run_id_weekly_lexicon_runs",
+          "physical": "fk_lexicon_candidates_run_id_weekly_lexicon_runs",
+          "columns": [
+            "run_id"
+          ],
+          "parent": "weekly_lexicon_runs",
+          "remote_columns": [
+            "id"
+          ],
+          "ondelete": "RESTRICT"
+        },
+        {
+          "canonical": "fk_lexicon_candidates_cluster_id_term_clusters",
+          "physical": "fk_lexicon_candidates_cluster_id_term_clusters",
+          "columns": [
+            "cluster_id"
+          ],
+          "parent": "term_clusters",
+          "remote_columns": [
+            "id"
+          ],
+          "ondelete": "RESTRICT"
+        },
+        {
+          "canonical": "fk_lexicon_candidates_statistics_set_id_statistics_sets",
+          "physical": "fk_lexicon_candidates_statistics_set_id_statistics_sets",
+          "columns": [
+            "statistics_set_id"
+          ],
+          "parent": "statistics_sets",
+          "remote_columns": [
+            "id"
+          ],
+          "ondelete": "RESTRICT"
+        },
+        {
+          "canonical": "fk_lexicon_candidates_supersedes_candidate_id_lexicon_candidates",
+          "physical": "fk_lexicon_candidates_supersedes_candidate_id_c08e09e6c297cfcd",
+          "columns": [
+            "supersedes_candidate_id"
+          ],
+          "parent": "lexicon_candidates",
+          "remote_columns": [
+            "id"
+          ],
+          "ondelete": "RESTRICT"
+        }
+      ]
+    },
+    "lexicon_reviews": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "candidate_id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "decision",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "reviewer",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "reason",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "reviewed_at",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "resulting_term_id",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "statistics_set_id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        }
+      ],
+      "PRIMARY KEY": [
+        {
+          "canonical": "pk_lexicon_reviews",
+          "physical": "pk_lexicon_reviews",
+          "columns": [
+            "id"
+          ]
+        }
+      ],
+      "UNIQUE": [
+        {
+          "canonical": "uq_lexicon_reviews_candidate_id",
+          "physical": "uq_lexicon_reviews_candidate_id",
+          "columns": [
+            "candidate_id"
+          ]
+        }
+      ],
+      "INDEX": [],
+      "CHECK": [
+        {
+          "canonical": "ck_lexicon_reviews_decision_values",
+          "physical": "ck_lexicon_reviews_decision_values",
+          "expression": "decision IN ('APPROVED','REJECTED')"
+        }
+      ],
+      "FOREIGN KEY": [
+        {
+          "canonical": "fk_lexicon_reviews_candidate_id_lexicon_candidates",
+          "physical": "fk_lexicon_reviews_candidate_id_lexicon_candidates",
+          "columns": [
+            "candidate_id"
+          ],
+          "parent": "lexicon_candidates",
+          "remote_columns": [
+            "id"
+          ],
+          "ondelete": "RESTRICT"
+        },
+        {
+          "canonical": "fk_lexicon_reviews_resulting_term_id_psych_terms",
+          "physical": "fk_lexicon_reviews_resulting_term_id_psych_terms",
+          "columns": [
+            "resulting_term_id"
+          ],
+          "parent": "psych_terms",
+          "remote_columns": [
+            "id"
+          ],
+          "ondelete": "RESTRICT"
+        },
+        {
+          "canonical": "fk_lexicon_reviews_statistics_set_id_statistics_sets",
+          "physical": "fk_lexicon_reviews_statistics_set_id_statistics_sets",
+          "columns": [
+            "statistics_set_id"
+          ],
+          "parent": "statistics_sets",
+          "remote_columns": [
+            "id"
+          ],
+          "ondelete": "RESTRICT"
+        },
+        {
+          "canonical": "fk_lexicon_reviews_candidate_id_statistics_set_id_lexicon_candidates",
+          "physical": "fk_lexicon_reviews_candidate_id_statistics_set_3f3fe4598de05af3",
+          "columns": [
+            "candidate_id",
+            "statistics_set_id"
+          ],
+          "parent": "lexicon_candidates",
+          "remote_columns": [
+            "id",
+            "statistics_set_id"
+          ],
+          "ondelete": "RESTRICT"
+        },
+        {
+          "canonical": "fk_lexicon_reviews_reviewer_users",
+          "physical": "fk_lexicon_reviews_reviewer_users",
+          "columns": [
+            "reviewer"
+          ],
+          "parent": "users",
+          "remote_columns": [
+            "id"
+          ],
+          "ondelete": "RESTRICT"
+        }
+      ]
+    },
+    "weekly_run_inputs": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "run_id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "case_id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "case_revision_id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "analysis_id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "input_json",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "input_hash",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "status",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "error",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null
+        }
+      ],
+      "PRIMARY KEY": [
+        {
+          "canonical": "pk_weekly_run_inputs",
+          "physical": "pk_weekly_run_inputs",
+          "columns": [
+            "id"
+          ]
+        }
+      ],
+      "UNIQUE": [
+        {
+          "canonical": "uq_weekly_run_inputs_run_id_case_id",
+          "physical": "uq_weekly_run_inputs_run_id_case_id",
+          "columns": [
+            "run_id",
+            "case_id"
+          ]
+        },
+        {
+          "canonical": "uq_weekly_run_inputs_id_run_id_case_id",
+          "physical": "uq_weekly_run_inputs_id_run_id_case_id",
+          "columns": [
+            "id",
+            "run_id",
+            "case_id"
+          ]
+        }
+      ],
+      "INDEX": [],
+      "CHECK": [
+        {
+          "canonical": "ck_weekly_run_inputs_status_values",
+          "physical": "ck_weekly_run_inputs_status_values",
+          "expression": "status IN ('PENDING','SUCCESS','FAILED')"
+        }
+      ],
+      "FOREIGN KEY": [
+        {
+          "canonical": "fk_weekly_run_inputs_run_id_weekly_lexicon_runs",
+          "physical": "fk_weekly_run_inputs_run_id_weekly_lexicon_runs",
+          "columns": [
+            "run_id"
+          ],
+          "parent": "weekly_lexicon_runs",
+          "remote_columns": [
+            "id"
+          ],
+          "ondelete": "RESTRICT"
+        },
+        {
+          "canonical": "fk_weekly_run_inputs_case_id_video_cases",
+          "physical": "fk_weekly_run_inputs_case_id_video_cases",
+          "columns": [
+            "case_id"
+          ],
+          "parent": "video_cases",
+          "remote_columns": [
+            "id"
+          ],
+          "ondelete": "RESTRICT"
+        },
+        {
+          "canonical": "fk_weekly_run_inputs_case_revision_id_case_revisions",
+          "physical": "fk_weekly_run_inputs_case_revision_id_case_revisions",
+          "columns": [
+            "case_revision_id"
+          ],
+          "parent": "case_revisions",
+          "remote_columns": [
+            "id"
+          ],
+          "ondelete": "RESTRICT"
+        },
+        {
+          "canonical": "fk_weekly_run_inputs_analysis_id_case_analyses",
+          "physical": "fk_weekly_run_inputs_analysis_id_case_analyses",
+          "columns": [
+            "analysis_id"
+          ],
+          "parent": "case_analyses",
+          "remote_columns": [
+            "id"
+          ],
+          "ondelete": "RESTRICT"
+        }
+      ]
+    },
+    "contribution_sets": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "case_id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "week_start",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "revision_no",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "input_item_id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "source_analysis_id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "normalization_json",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "supersedes_set_id",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "status",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "TEXT",
+          "nullable": false,
+          "default": "(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))"
+        }
+      ],
+      "PRIMARY KEY": [
+        {
+          "canonical": "pk_contribution_sets",
+          "physical": "pk_contribution_sets",
+          "columns": [
+            "id"
+          ]
+        }
+      ],
+      "UNIQUE": [
+        {
+          "canonical": "uq_contribution_sets_case_id_week_start_revision_no",
+          "physical": "uq_contribution_sets_case_id_week_start_revision_no",
+          "columns": [
+            "case_id",
+            "week_start",
+            "revision_no"
+          ]
+        },
+        {
+          "canonical": "uq_contribution_sets_id_case_id_week_start_source_analysis_id",
+          "physical": "uq_contribution_sets_id_case_id_week_start_source_analysis_id",
+          "columns": [
+            "id",
+            "case_id",
+            "week_start",
+            "source_analysis_id"
+          ]
+        }
+      ],
+      "INDEX": [],
+      "CHECK": [
+        {
+          "canonical": "ck_contribution_sets_status_values",
+          "physical": "ck_contribution_sets_status_values",
+          "expression": "status IN ('BUILDING','READY')"
+        }
+      ],
+      "FOREIGN KEY": [
+        {
+          "canonical": "fk_contribution_sets_case_id_video_cases",
+          "physical": "fk_contribution_sets_case_id_video_cases",
+          "columns": [
+            "case_id"
+          ],
+          "parent": "video_cases",
+          "remote_columns": [
+            "id"
+          ],
+          "ondelete": "RESTRICT"
+        },
+        {
+          "canonical": "fk_contribution_sets_input_item_id_weekly_run_inputs",
+          "physical": "fk_contribution_sets_input_item_id_weekly_run_inputs",
+          "columns": [
+            "input_item_id"
+          ],
+          "parent": "weekly_run_inputs",
+          "remote_columns": [
+            "id"
+          ],
+          "ondelete": "RESTRICT"
+        },
+        {
+          "canonical": "fk_contribution_sets_source_analysis_id_case_analyses",
+          "physical": "fk_contribution_sets_source_analysis_id_case_analyses",
+          "columns": [
+            "source_analysis_id"
+          ],
+          "parent": "case_analyses",
+          "remote_columns": [
+            "id"
+          ],
+          "ondelete": "RESTRICT"
+        },
+        {
+          "canonical": "fk_contribution_sets_supersedes_set_id_contribution_sets",
+          "physical": "fk_contribution_sets_supersedes_set_id_contribution_sets",
+          "columns": [
+            "supersedes_set_id"
+          ],
+          "parent": "contribution_sets",
+          "remote_columns": [
+            "id"
+          ],
+          "ondelete": "RESTRICT"
+        }
+      ]
+    },
+    "statistics_sets": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "run_id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "window_start",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "window_end",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "stats_revision",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "eligibility_revision",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "rules_json",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "manifest_hash",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "status",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "TEXT",
+          "nullable": false,
+          "default": "(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))"
+        }
+      ],
+      "PRIMARY KEY": [
+        {
+          "canonical": "pk_statistics_sets",
+          "physical": "pk_statistics_sets",
+          "columns": [
+            "id"
+          ]
+        }
+      ],
+      "UNIQUE": [
+        {
+          "canonical": "uq_statistics_sets_window_start_window_end_stats_revision",
+          "physical": "uq_statistics_sets_window_start_window_end_stats_revision",
+          "columns": [
+            "window_start",
+            "window_end",
+            "stats_revision"
+          ]
+        }
+      ],
+      "INDEX": [],
+      "CHECK": [
+        {
+          "canonical": "ck_statistics_sets_status_values",
+          "physical": "ck_statistics_sets_status_values",
+          "expression": "status IN ('BUILDING','PUBLISHED')"
+        }
+      ],
+      "FOREIGN KEY": [
+        {
+          "canonical": "fk_statistics_sets_run_id_weekly_lexicon_runs",
+          "physical": "fk_statistics_sets_run_id_weekly_lexicon_runs",
+          "columns": [
+            "run_id"
+          ],
+          "parent": "weekly_lexicon_runs",
+          "remote_columns": [
+            "id"
+          ],
+          "ondelete": "RESTRICT"
+        }
+      ]
+    },
+    "statistics_set_cases": {
+      "columns": [
+        {
+          "name": "statistics_set_id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "case_id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "week_start",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "contribution_set_id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "eligible",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "exclusion_reason",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null
+        }
+      ],
+      "PRIMARY KEY": [
+        {
+          "canonical": "pk_statistics_set_cases",
+          "physical": "pk_statistics_set_cases",
+          "columns": [
+            "statistics_set_id",
+            "case_id",
+            "week_start"
+          ]
+        }
+      ],
+      "UNIQUE": [],
+      "INDEX": [],
+      "CHECK": [],
+      "FOREIGN KEY": [
+        {
+          "canonical": "fk_statistics_set_cases_statistics_set_id_statistics_sets",
+          "physical": "fk_statistics_set_cases_statistics_set_id_statistics_sets",
+          "columns": [
+            "statistics_set_id"
+          ],
+          "parent": "statistics_sets",
+          "remote_columns": [
+            "id"
+          ],
+          "ondelete": "RESTRICT"
+        },
+        {
+          "canonical": "fk_statistics_set_cases_case_id_video_cases",
+          "physical": "fk_statistics_set_cases_case_id_video_cases",
+          "columns": [
+            "case_id"
+          ],
+          "parent": "video_cases",
+          "remote_columns": [
+            "id"
+          ],
+          "ondelete": "RESTRICT"
+        },
+        {
+          "canonical": "fk_statistics_set_cases_contribution_set_id_contribution_sets",
+          "physical": "fk_statistics_set_cases_contribution_set_id_contribution_sets",
+          "columns": [
+            "contribution_set_id"
+          ],
+          "parent": "contribution_sets",
+          "remote_columns": [
+            "id"
+          ],
+          "ondelete": "RESTRICT"
+        }
+      ]
+    },
+    "statistics_set_snapshots": {
+      "columns": [
+        {
+          "name": "statistics_set_id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "cluster_id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "week_start",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "snapshot_id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        }
+      ],
+      "PRIMARY KEY": [
+        {
+          "canonical": "pk_statistics_set_snapshots",
+          "physical": "pk_statistics_set_snapshots",
+          "columns": [
+            "statistics_set_id",
+            "cluster_id",
+            "week_start"
+          ]
+        }
+      ],
+      "UNIQUE": [],
+      "INDEX": [],
+      "CHECK": [],
+      "FOREIGN KEY": [
+        {
+          "canonical": "fk_statistics_set_snapshots_statistics_set_id_statistics_sets",
+          "physical": "fk_statistics_set_snapshots_statistics_set_id_statistics_sets",
+          "columns": [
+            "statistics_set_id"
+          ],
+          "parent": "statistics_sets",
+          "remote_columns": [
+            "id"
+          ],
+          "ondelete": "RESTRICT"
+        },
+        {
+          "canonical": "fk_statistics_set_snapshots_cluster_id_term_clusters",
+          "physical": "fk_statistics_set_snapshots_cluster_id_term_clusters",
+          "columns": [
+            "cluster_id"
+          ],
+          "parent": "term_clusters",
+          "remote_columns": [
+            "id"
+          ],
+          "ondelete": "RESTRICT"
+        },
+        {
+          "canonical": "fk_statistics_set_snapshots_snapshot_id_term_frequency_snapshots",
+          "physical": "fk_statistics_set_snapshots_snapshot_id_term_f_022725a602c9d7dc",
+          "columns": [
+            "snapshot_id"
+          ],
+          "parent": "term_frequency_snapshots",
+          "remote_columns": [
+            "id"
+          ],
+          "ondelete": "RESTRICT"
+        },
+        {
+          "canonical": "fk_statistics_set_snapshots_snapshot_id_cluster_id_week_start_term_frequency_snapshots",
+          "physical": "fk_statistics_set_snapshots_snapshot_id_cluste_a51704890fc390b3",
+          "columns": [
+            "snapshot_id",
+            "cluster_id",
+            "week_start"
+          ],
+          "parent": "term_frequency_snapshots",
+          "remote_columns": [
+            "id",
+            "cluster_id",
+            "week_start"
+          ],
+          "ondelete": "RESTRICT"
+        }
+      ]
+    },
+    "frequency_contributions": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "contribution_set_id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "case_id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "cluster_id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "week_start",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "occurrence_count",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "document_present",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "source_analysis_id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        }
+      ],
+      "PRIMARY KEY": [
+        {
+          "canonical": "pk_frequency_contributions",
+          "physical": "pk_frequency_contributions",
+          "columns": [
+            "id"
+          ]
+        }
+      ],
+      "UNIQUE": [
+        {
+          "canonical": "uq_frequency_contributions_contribution_set_id_cluster_id",
+          "physical": "uq_frequency_contributions_contribution_set_id_cluster_id",
+          "columns": [
+            "contribution_set_id",
+            "cluster_id"
+          ]
+        }
+      ],
+      "INDEX": [],
+      "CHECK": [
+        {
+          "canonical": "ck_frequency_contributions_document_present_values",
+          "physical": "ck_frequency_contributions_document_present_values",
+          "expression": "document_present IN (0,1)"
+        },
+        {
+          "canonical": "ck_frequency_contributions_occurrence_count_nonnegative",
+          "physical": "ck_frequency_contributions_occurrence_count_nonnegative",
+          "expression": "occurrence_count >= 0"
+        }
+      ],
+      "FOREIGN KEY": [
+        {
+          "canonical": "fk_frequency_contributions_contribution_set_id_contribution_sets",
+          "physical": "fk_frequency_contributions_contribution_set_id_2c47139fb4fc8813",
+          "columns": [
+            "contribution_set_id"
+          ],
+          "parent": "contribution_sets",
+          "remote_columns": [
+            "id"
+          ],
+          "ondelete": "RESTRICT"
+        },
+        {
+          "canonical": "fk_frequency_contributions_case_id_video_cases",
+          "physical": "fk_frequency_contributions_case_id_video_cases",
+          "columns": [
+            "case_id"
+          ],
+          "parent": "video_cases",
+          "remote_columns": [
+            "id"
+          ],
+          "ondelete": "RESTRICT"
+        },
+        {
+          "canonical": "fk_frequency_contributions_cluster_id_term_clusters",
+          "physical": "fk_frequency_contributions_cluster_id_term_clusters",
+          "columns": [
+            "cluster_id"
+          ],
+          "parent": "term_clusters",
+          "remote_columns": [
+            "id"
+          ],
+          "ondelete": "RESTRICT"
+        },
+        {
+          "canonical": "fk_frequency_contributions_source_analysis_id_case_analyses",
+          "physical": "fk_frequency_contributions_source_analysis_id_case_analyses",
+          "columns": [
+            "source_analysis_id"
+          ],
+          "parent": "case_analyses",
+          "remote_columns": [
+            "id"
+          ],
+          "ondelete": "RESTRICT"
+        },
+        {
+          "canonical": "fk_frequency_contributions_contribution_set_id_case_id_week_start_source_analysis_id_contribution_sets",
+          "physical": "fk_frequency_contributions_contribution_set_id_4de336a06de1b98a",
+          "columns": [
+            "contribution_set_id",
+            "case_id",
+            "week_start",
+            "source_analysis_id"
+          ],
+          "parent": "contribution_sets",
+          "remote_columns": [
+            "id",
+            "case_id",
+            "week_start",
+            "source_analysis_id"
+          ],
+          "ondelete": "RESTRICT"
+        }
+      ]
+    }
+  },
+  "cross_card": {
+    "case_term_labels": {
+      "canonical": "fk_case_term_labels_term_id_psych_terms",
+      "physical": "fk_case_term_labels_term_id_psych_terms",
+      "columns": [
+        "term_id"
+      ],
+      "parent": "psych_terms",
+      "remote_columns": [
+        "id"
+      ],
+      "ondelete": "RESTRICT"
+    },
+    "scoring_runs": {
+      "canonical": "fk_scoring_runs_statistics_set_id_statistics_sets",
+      "physical": "fk_scoring_runs_statistics_set_id_statistics_sets",
+      "columns": [
+        "statistics_set_id"
+      ],
+      "parent": "statistics_sets",
+      "remote_columns": [
+        "id"
+      ],
+      "ondelete": "RESTRICT"
+    },
+    "scoring_items": {
+      "canonical": "fk_scoring_items_term_id_psych_terms",
+      "physical": "fk_scoring_items_term_id_psych_terms",
+      "columns": [
+        "term_id"
+      ],
+      "parent": "psych_terms",
+      "remote_columns": [
+        "id"
+      ],
+      "ondelete": "RESTRICT"
+    }
+  }
+}

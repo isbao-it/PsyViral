@@ -1,0 +1,1213 @@
+{
+  "source": "架构 §9.8.2 / 卡02a §2.2，2026-09-13 冻结；测试期望不得从生产 metadata 推导",
+  "tables": {
+    "video_cases": {
+      "columns": [
+        "id",
+        "platform",
+        "external_id",
+        "canonical_url",
+        "title",
+        "author",
+        "description",
+        "transcript",
+        "transcript_source",
+        "published_at",
+        "collected_at",
+        "views",
+        "likes",
+        "content_hash",
+        "raw_metadata_json",
+        "retention",
+        "visible",
+        "deleted_at",
+        "hidden_reason",
+        "revision",
+        "current_analysis_id",
+        "analysis_stale",
+        "duplicate_of_id"
+      ],
+      "PRIMARY KEY": {
+        "pk_video_cases": [
+          "id"
+        ]
+      },
+      "UNIQUE": {
+        "uq_video_cases_platform_external_id": [
+          "platform",
+          "external_id"
+        ],
+        "uq_video_cases_canonical_url": [
+          "canonical_url"
+        ]
+      },
+      "INDEX": {
+        "ix_video_cases_collected_at": [
+          "collected_at"
+        ],
+        "ix_video_cases_published_at": [
+          "published_at"
+        ],
+        "ix_video_cases_content_hash": [
+          "content_hash"
+        ],
+        "ix_video_cases_visible_deleted_at_collected_at": [
+          "visible",
+          "deleted_at",
+          "collected_at"
+        ],
+        "ix_video_cases_platform_views_id": [
+          "platform",
+          "views",
+          "id"
+        ]
+      },
+      "CHECK": {
+        "ck_video_cases_deleted_hidden": "deleted_at IS NULL OR visible = 0"
+      },
+      "FOREIGN KEY": {
+        "fk_video_cases_current_analysis_id_case_analyses": [
+          [
+            "current_analysis_id"
+          ],
+          "case_analyses",
+          [
+            "id"
+          ],
+          "RESTRICT"
+        ],
+        "fk_video_cases_duplicate_of_id_video_cases": [
+          [
+            "duplicate_of_id"
+          ],
+          "video_cases",
+          [
+            "id"
+          ],
+          "RESTRICT"
+        ]
+      }
+    },
+    "video_tags": {
+      "columns": [
+        "case_id",
+        "tag",
+        "normalized_tag"
+      ],
+      "PRIMARY KEY": {
+        "pk_video_tags": [
+          "case_id",
+          "normalized_tag"
+        ]
+      },
+      "UNIQUE": {},
+      "INDEX": {
+        "ix_video_tags_normalized_tag": [
+          "normalized_tag"
+        ]
+      },
+      "CHECK": {},
+      "FOREIGN KEY": {
+        "fk_video_tags_case_id_video_cases": [
+          [
+            "case_id"
+          ],
+          "video_cases",
+          [
+            "id"
+          ],
+          "RESTRICT"
+        ]
+      }
+    },
+    "video_comments": {
+      "columns": [
+        "id",
+        "case_id",
+        "external_comment_id",
+        "parent_id",
+        "author_hash",
+        "content",
+        "like_count",
+        "published_at",
+        "collected_at"
+      ],
+      "PRIMARY KEY": {
+        "pk_video_comments": [
+          "id"
+        ]
+      },
+      "UNIQUE": {
+        "uq_video_comments_case_id_external_comment_id": [
+          "case_id",
+          "external_comment_id"
+        ]
+      },
+      "INDEX": {
+        "ix_video_comments_case_id_like_count": [
+          "case_id",
+          "like_count"
+        ],
+        "ix_video_comments_published_at": [
+          "published_at"
+        ]
+      },
+      "CHECK": {},
+      "FOREIGN KEY": {
+        "fk_video_comments_case_id_video_cases": [
+          [
+            "case_id"
+          ],
+          "video_cases",
+          [
+            "id"
+          ],
+          "RESTRICT"
+        ],
+        "fk_video_comments_parent_id_video_comments": [
+          [
+            "parent_id"
+          ],
+          "video_comments",
+          [
+            "id"
+          ],
+          "RESTRICT"
+        ]
+      }
+    },
+    "transcript_segments": {
+      "columns": [
+        "id",
+        "case_id",
+        "seq",
+        "start_ms",
+        "end_ms",
+        "text",
+        "source"
+      ],
+      "PRIMARY KEY": {
+        "pk_transcript_segments": [
+          "id"
+        ]
+      },
+      "UNIQUE": {
+        "uq_transcript_segments_case_id_seq": [
+          "case_id",
+          "seq"
+        ]
+      },
+      "INDEX": {},
+      "CHECK": {},
+      "FOREIGN KEY": {
+        "fk_transcript_segments_case_id_video_cases": [
+          [
+            "case_id"
+          ],
+          "video_cases",
+          [
+            "id"
+          ],
+          "RESTRICT"
+        ]
+      }
+    },
+    "case_analyses": {
+      "columns": [
+        "id",
+        "case_id",
+        "summary",
+        "psychology_json",
+        "evidence_json",
+        "model_provider",
+        "model_name",
+        "prompt_version",
+        "input_hash",
+        "created_at",
+        "version_no",
+        "source_case_revision",
+        "status",
+        "job_id"
+      ],
+      "PRIMARY KEY": {
+        "pk_case_analyses": [
+          "id"
+        ]
+      },
+      "UNIQUE": {
+        "uq_case_analyses_case_id_version_no": [
+          "case_id",
+          "version_no"
+        ]
+      },
+      "INDEX": {
+        "ix_case_analyses_case_id_created_at": [
+          "case_id",
+          "created_at"
+        ]
+      },
+      "CHECK": {},
+      "FOREIGN KEY": {
+        "fk_case_analyses_case_id_video_cases": [
+          [
+            "case_id"
+          ],
+          "video_cases",
+          [
+            "id"
+          ],
+          "RESTRICT"
+        ],
+        "fk_case_analyses_job_id_job_runs": [
+          [
+            "job_id"
+          ],
+          "job_runs",
+          [
+            "id"
+          ],
+          "RESTRICT"
+        ]
+      }
+    },
+    "content_categories": {
+      "columns": [
+        "id",
+        "name",
+        "definition",
+        "active"
+      ],
+      "PRIMARY KEY": {
+        "pk_content_categories": [
+          "id"
+        ]
+      },
+      "UNIQUE": {
+        "uq_content_categories_name": [
+          "name"
+        ]
+      },
+      "INDEX": {},
+      "CHECK": {},
+      "FOREIGN KEY": {}
+    },
+    "case_categories": {
+      "columns": [
+        "case_id",
+        "category_id",
+        "confidence",
+        "source",
+        "analysis_id"
+      ],
+      "PRIMARY KEY": {
+        "pk_case_categories": [
+          "case_id",
+          "category_id",
+          "analysis_id"
+        ]
+      },
+      "UNIQUE": {},
+      "INDEX": {},
+      "CHECK": {},
+      "FOREIGN KEY": {
+        "fk_case_categories_case_id_video_cases": [
+          [
+            "case_id"
+          ],
+          "video_cases",
+          [
+            "id"
+          ],
+          "RESTRICT"
+        ],
+        "fk_case_categories_category_id_content_categories": [
+          [
+            "category_id"
+          ],
+          "content_categories",
+          [
+            "id"
+          ],
+          "RESTRICT"
+        ],
+        "fk_case_categories_analysis_id_case_analyses": [
+          [
+            "analysis_id"
+          ],
+          "case_analyses",
+          [
+            "id"
+          ],
+          "RESTRICT"
+        ]
+      }
+    },
+    "case_term_labels": {
+      "columns": [
+        "case_id",
+        "term_id",
+        "analysis_id",
+        "confidence",
+        "evidence_json",
+        "source"
+      ],
+      "PRIMARY KEY": {
+        "pk_case_term_labels": [
+          "case_id",
+          "term_id",
+          "analysis_id"
+        ]
+      },
+      "UNIQUE": {
+        "uq_case_term_labels_case_id_term_id_analysis_id": [
+          "case_id",
+          "term_id",
+          "analysis_id"
+        ]
+      },
+      "INDEX": {
+        "ix_case_term_labels_term_id_case_id": [
+          "term_id",
+          "case_id"
+        ]
+      },
+      "CHECK": {},
+      "FOREIGN KEY": {
+        "fk_case_term_labels_case_id_video_cases": [
+          [
+            "case_id"
+          ],
+          "video_cases",
+          [
+            "id"
+          ],
+          "RESTRICT"
+        ],
+        "fk_case_term_labels_analysis_id_case_analyses": [
+          [
+            "analysis_id"
+          ],
+          "case_analyses",
+          [
+            "id"
+          ],
+          "RESTRICT"
+        ]
+      }
+    },
+    "case_revisions": {
+      "columns": [
+        "id",
+        "case_id",
+        "revision_no",
+        "before_json",
+        "after_json",
+        "reason",
+        "actor_user_id",
+        "created_at"
+      ],
+      "PRIMARY KEY": {
+        "pk_case_revisions": [
+          "id"
+        ]
+      },
+      "UNIQUE": {
+        "uq_case_revisions_case_id_revision_no": [
+          "case_id",
+          "revision_no"
+        ]
+      },
+      "INDEX": {},
+      "CHECK": {},
+      "FOREIGN KEY": {
+        "fk_case_revisions_case_id_video_cases": [
+          [
+            "case_id"
+          ],
+          "video_cases",
+          [
+            "id"
+          ],
+          "RESTRICT"
+        ],
+        "fk_case_revisions_actor_user_id_users": [
+          [
+            "actor_user_id"
+          ],
+          "users",
+          [
+            "id"
+          ],
+          "RESTRICT"
+        ]
+      }
+    },
+    "chat_sessions": {
+      "columns": [
+        "id",
+        "user_id",
+        "title",
+        "confirmed_direction_json",
+        "selected_scoring_run_id",
+        "summary",
+        "created_at",
+        "updated_at",
+        "guest_device_id",
+        "deleted_at",
+        "revision"
+      ],
+      "PRIMARY KEY": {
+        "pk_chat_sessions": [
+          "id"
+        ]
+      },
+      "UNIQUE": {},
+      "INDEX": {
+        "ix_chat_sessions_user_id_updated_at": [
+          "user_id",
+          "updated_at"
+        ],
+        "ix_chat_sessions_user_id_deleted_at_updated_at": [
+          "user_id",
+          "deleted_at",
+          "updated_at"
+        ],
+        "ix_chat_sessions_guest_device_id_id": [
+          "guest_device_id",
+          "id"
+        ]
+      },
+      "CHECK": {
+        "ck_chat_sessions_exactly_one_owner": "(user_id IS NOT NULL AND guest_device_id IS NULL) OR (user_id IS NULL AND guest_device_id IS NOT NULL)"
+      },
+      "FOREIGN KEY": {
+        "fk_chat_sessions_user_id_users": [
+          [
+            "user_id"
+          ],
+          "users",
+          [
+            "id"
+          ],
+          "RESTRICT"
+        ],
+        "fk_chat_sessions_guest_device_id_guest_devices": [
+          [
+            "guest_device_id"
+          ],
+          "guest_devices",
+          [
+            "id"
+          ],
+          "RESTRICT"
+        ],
+        "fk_chat_sessions_selected_scoring_run_id_scoring_runs": [
+          [
+            "selected_scoring_run_id"
+          ],
+          "scoring_runs",
+          [
+            "id"
+          ],
+          "RESTRICT"
+        ]
+      }
+    },
+    "chat_messages": {
+      "columns": [
+        "id",
+        "session_id",
+        "role",
+        "content",
+        "sequence_no",
+        "proposal_id",
+        "model_call_id",
+        "created_at"
+      ],
+      "PRIMARY KEY": {
+        "pk_chat_messages": [
+          "id"
+        ]
+      },
+      "UNIQUE": {
+        "uq_chat_messages_session_id_sequence_no": [
+          "session_id",
+          "sequence_no"
+        ]
+      },
+      "INDEX": {},
+      "CHECK": {
+        "ck_chat_messages_role_values": "role IN ('USER','ASSISTANT','SYSTEM')"
+      },
+      "FOREIGN KEY": {
+        "fk_chat_messages_session_id_chat_sessions": [
+          [
+            "session_id"
+          ],
+          "chat_sessions",
+          [
+            "id"
+          ],
+          "RESTRICT"
+        ],
+        "fk_chat_messages_proposal_id_ai_proposals": [
+          [
+            "proposal_id"
+          ],
+          "ai_proposals",
+          [
+            "id"
+          ],
+          "RESTRICT"
+        ],
+        "fk_chat_messages_model_call_id_model_calls": [
+          [
+            "model_call_id"
+          ],
+          "model_calls",
+          [
+            "id"
+          ],
+          "RESTRICT"
+        ]
+      }
+    },
+    "script_documents": {
+      "columns": [
+        "id",
+        "session_id",
+        "title",
+        "current_version_id",
+        "last_ai_version_id",
+        "created_at",
+        "updated_at"
+      ],
+      "PRIMARY KEY": {
+        "pk_script_documents": [
+          "id"
+        ]
+      },
+      "UNIQUE": {
+        "uq_script_documents_session_id": [
+          "session_id"
+        ]
+      },
+      "INDEX": {},
+      "CHECK": {},
+      "FOREIGN KEY": {
+        "fk_script_documents_session_id_chat_sessions": [
+          [
+            "session_id"
+          ],
+          "chat_sessions",
+          [
+            "id"
+          ],
+          "RESTRICT"
+        ],
+        "fk_script_documents_current_version_id_script_versions": [
+          [
+            "current_version_id"
+          ],
+          "script_versions",
+          [
+            "id"
+          ],
+          "RESTRICT"
+        ],
+        "fk_script_documents_last_ai_version_id_script_versions": [
+          [
+            "last_ai_version_id"
+          ],
+          "script_versions",
+          [
+            "id"
+          ],
+          "RESTRICT"
+        ]
+      }
+    },
+    "script_versions": {
+      "columns": [
+        "id",
+        "script_id",
+        "version_no",
+        "base_version_id",
+        "origin",
+        "content",
+        "unified_diff",
+        "content_hash",
+        "created_at"
+      ],
+      "PRIMARY KEY": {
+        "pk_script_versions": [
+          "id"
+        ]
+      },
+      "UNIQUE": {
+        "uq_script_versions_script_id_version_no": [
+          "script_id",
+          "version_no"
+        ]
+      },
+      "INDEX": {
+        "ix_script_versions_base_version_id": [
+          "base_version_id"
+        ]
+      },
+      "CHECK": {
+        "ck_script_versions_origin_values": "origin IN ('INITIAL','USER_EDIT','AI_ACCEPT')"
+      },
+      "FOREIGN KEY": {
+        "fk_script_versions_script_id_script_documents": [
+          [
+            "script_id"
+          ],
+          "script_documents",
+          [
+            "id"
+          ],
+          "RESTRICT"
+        ],
+        "fk_script_versions_base_version_id_script_versions": [
+          [
+            "base_version_id"
+          ],
+          "script_versions",
+          [
+            "id"
+          ],
+          "RESTRICT"
+        ]
+      }
+    },
+    "ai_proposals": {
+      "columns": [
+        "id",
+        "script_id",
+        "session_id",
+        "based_on_version_id",
+        "content",
+        "unified_diff",
+        "status",
+        "created_at",
+        "decided_at"
+      ],
+      "PRIMARY KEY": {
+        "pk_ai_proposals": [
+          "id"
+        ]
+      },
+      "UNIQUE": {},
+      "INDEX": {
+        "ix_ai_proposals_script_id_status_created_at": [
+          "script_id",
+          "status",
+          "created_at"
+        ]
+      },
+      "CHECK": {
+        "ck_ai_proposals_status_values": "status IN ('PENDING','ACCEPTED','REJECTED','SUPERSEDED')"
+      },
+      "FOREIGN KEY": {
+        "fk_ai_proposals_script_id_script_documents": [
+          [
+            "script_id"
+          ],
+          "script_documents",
+          [
+            "id"
+          ],
+          "RESTRICT"
+        ],
+        "fk_ai_proposals_session_id_chat_sessions": [
+          [
+            "session_id"
+          ],
+          "chat_sessions",
+          [
+            "id"
+          ],
+          "RESTRICT"
+        ],
+        "fk_ai_proposals_based_on_version_id_script_versions": [
+          [
+            "based_on_version_id"
+          ],
+          "script_versions",
+          [
+            "id"
+          ],
+          "RESTRICT"
+        ]
+      }
+    },
+    "proposal_decisions": {
+      "columns": [
+        "id",
+        "proposal_id",
+        "decision",
+        "expected_version_id",
+        "resulting_version_id",
+        "created_at"
+      ],
+      "PRIMARY KEY": {
+        "pk_proposal_decisions": [
+          "id"
+        ]
+      },
+      "UNIQUE": {
+        "uq_proposal_decisions_proposal_id": [
+          "proposal_id"
+        ]
+      },
+      "INDEX": {},
+      "CHECK": {},
+      "FOREIGN KEY": {
+        "fk_proposal_decisions_proposal_id_ai_proposals": [
+          [
+            "proposal_id"
+          ],
+          "ai_proposals",
+          [
+            "id"
+          ],
+          "RESTRICT"
+        ],
+        "fk_proposal_decisions_expected_version_id_script_versions": [
+          [
+            "expected_version_id"
+          ],
+          "script_versions",
+          [
+            "id"
+          ],
+          "RESTRICT"
+        ],
+        "fk_proposal_decisions_resulting_version_id_script_versions": [
+          [
+            "resulting_version_id"
+          ],
+          "script_versions",
+          [
+            "id"
+          ],
+          "RESTRICT"
+        ]
+      }
+    },
+    "scoring_runs": {
+      "columns": [
+        "id",
+        "session_id",
+        "input_hash",
+        "category_id",
+        "config_version",
+        "statistics_set_id",
+        "created_at"
+      ],
+      "PRIMARY KEY": {
+        "pk_scoring_runs": [
+          "id"
+        ]
+      },
+      "UNIQUE": {},
+      "INDEX": {},
+      "CHECK": {},
+      "FOREIGN KEY": {
+        "fk_scoring_runs_session_id_chat_sessions": [
+          [
+            "session_id"
+          ],
+          "chat_sessions",
+          [
+            "id"
+          ],
+          "RESTRICT"
+        ],
+        "fk_scoring_runs_category_id_content_categories": [
+          [
+            "category_id"
+          ],
+          "content_categories",
+          [
+            "id"
+          ],
+          "RESTRICT"
+        ]
+      }
+    },
+    "scoring_items": {
+      "columns": [
+        "run_id",
+        "term_id",
+        "category_score",
+        "heat_score",
+        "relevance_score",
+        "total_score",
+        "rank",
+        "explanation_json"
+      ],
+      "PRIMARY KEY": {
+        "pk_scoring_items": [
+          "run_id",
+          "term_id"
+        ]
+      },
+      "UNIQUE": {
+        "uq_scoring_items_run_id_term_id": [
+          "run_id",
+          "term_id"
+        ]
+      },
+      "INDEX": {},
+      "CHECK": {},
+      "FOREIGN KEY": {
+        "fk_scoring_items_run_id_scoring_runs": [
+          [
+            "run_id"
+          ],
+          "scoring_runs",
+          [
+            "id"
+          ],
+          "RESTRICT"
+        ]
+      }
+    },
+    "job_runs": {
+      "columns": [
+        "id",
+        "job_type",
+        "idempotency_key",
+        "status",
+        "scheduled_for",
+        "attempt",
+        "lease_until",
+        "started_at",
+        "finished_at",
+        "error_code",
+        "error_detail"
+      ],
+      "PRIMARY KEY": {
+        "pk_job_runs": [
+          "id"
+        ]
+      },
+      "UNIQUE": {
+        "uq_job_runs_job_type_idempotency_key": [
+          "job_type",
+          "idempotency_key"
+        ]
+      },
+      "INDEX": {
+        "ix_job_runs_status_scheduled_for": [
+          "status",
+          "scheduled_for"
+        ]
+      },
+      "CHECK": {
+        "ck_job_runs_status_values": "status IN ('RUNNING','SUCCESS','FAILED','RESUMED')"
+      },
+      "FOREIGN KEY": {}
+    },
+    "job_steps": {
+      "columns": [
+        "job_id",
+        "step_name",
+        "status",
+        "checkpoint_json",
+        "attempt",
+        "started_at",
+        "finished_at"
+      ],
+      "PRIMARY KEY": {
+        "pk_job_steps": [
+          "job_id",
+          "step_name"
+        ]
+      },
+      "UNIQUE": {
+        "uq_job_steps_job_id_step_name": [
+          "job_id",
+          "step_name"
+        ]
+      },
+      "INDEX": {},
+      "CHECK": {
+        "ck_job_steps_step_name_values": "step_name IN ('COLLECT','TRANSCRIPT','ANALYZE','EXTRACT','NORMALIZE','AGGREGATE','CANDIDATE_GEN')",
+        "ck_job_steps_status_values": "status IN ('RUNNING','SUCCESS','FAILED','RESUMED')"
+      },
+      "FOREIGN KEY": {
+        "fk_job_steps_job_id_job_runs": [
+          [
+            "job_id"
+          ],
+          "job_runs",
+          [
+            "id"
+          ],
+          "RESTRICT"
+        ]
+      }
+    },
+    "model_calls": {
+      "columns": [
+        "id",
+        "task_type",
+        "provider",
+        "model",
+        "prompt_version",
+        "input_hash",
+        "input_tokens",
+        "output_tokens",
+        "cost_estimate",
+        "latency_ms",
+        "status",
+        "created_at",
+        "usage_event_id",
+        "attempt_no"
+      ],
+      "PRIMARY KEY": {
+        "pk_model_calls": [
+          "id"
+        ]
+      },
+      "UNIQUE": {},
+      "INDEX": {
+        "ix_model_calls_created_at_provider": [
+          "created_at",
+          "provider"
+        ],
+        "ix_model_calls_task_type": [
+          "task_type"
+        ]
+      },
+      "CHECK": {},
+      "FOREIGN KEY": {
+        "fk_model_calls_usage_event_id_usage_events": [
+          [
+            "usage_event_id"
+          ],
+          "usage_events",
+          [
+            "id"
+          ],
+          "RESTRICT"
+        ]
+      }
+    },
+    "quality_metrics": {
+      "columns": [
+        "id",
+        "metric_name",
+        "scope",
+        "value",
+        "sample_count",
+        "window_start",
+        "window_end",
+        "details_json"
+      ],
+      "PRIMARY KEY": {
+        "pk_quality_metrics": [
+          "id"
+        ]
+      },
+      "UNIQUE": {},
+      "INDEX": {
+        "ix_quality_metrics_metric_name_window_end": [
+          "metric_name",
+          "window_end"
+        ]
+      },
+      "CHECK": {},
+      "FOREIGN KEY": {}
+    },
+    "users": {
+      "columns": [
+        "id",
+        "normalized_email",
+        "password_hash",
+        "role",
+        "status",
+        "token_version",
+        "quota_enabled",
+        "quota_policy_key",
+        "created_at"
+      ],
+      "PRIMARY KEY": {
+        "pk_users": [
+          "id"
+        ]
+      },
+      "UNIQUE": {
+        "uq_users_normalized_email": [
+          "normalized_email"
+        ]
+      },
+      "INDEX": {},
+      "CHECK": {
+        "ck_users_role_values": "role IN ('USER','ADMIN')"
+      },
+      "FOREIGN KEY": {}
+    },
+    "guest_devices": {
+      "columns": [
+        "id",
+        "fingerprint_hmac",
+        "used_count",
+        "reserved_count",
+        "total_limit",
+        "policy_version",
+        "created_at",
+        "last_seen_at"
+      ],
+      "PRIMARY KEY": {
+        "pk_guest_devices": [
+          "id"
+        ]
+      },
+      "UNIQUE": {
+        "uq_guest_devices_fingerprint_hmac": [
+          "fingerprint_hmac"
+        ]
+      },
+      "INDEX": {},
+      "CHECK": {},
+      "FOREIGN KEY": {}
+    },
+    "usage_events": {
+      "columns": [
+        "id",
+        "principal_type",
+        "user_id",
+        "guest_device_id",
+        "session_id",
+        "request_id",
+        "status",
+        "counted_requests",
+        "reserved_tokens",
+        "input_tokens",
+        "output_tokens",
+        "estimated_cost",
+        "policy_version",
+        "created_at"
+      ],
+      "PRIMARY KEY": {
+        "pk_usage_events": [
+          "id"
+        ]
+      },
+      "UNIQUE": {
+        "uq_usage_events_principal_type_request_id": [
+          "principal_type",
+          "request_id"
+        ]
+      },
+      "INDEX": {
+        "ix_usage_events_user_id_created_at": [
+          "user_id",
+          "created_at"
+        ],
+        "ix_usage_events_guest_device_id_created_at": [
+          "guest_device_id",
+          "created_at"
+        ]
+      },
+      "CHECK": {
+        "ck_usage_events_principal_type_values": "principal_type IN ('USER','GUEST','SYSTEM')",
+        "ck_usage_events_status_values": "status IN ('RESERVED','SETTLED','RELEASED')",
+        "ck_usage_events_principal_matches_type": "(principal_type = 'USER' AND user_id IS NOT NULL AND guest_device_id IS NULL) OR (principal_type = 'GUEST' AND user_id IS NULL AND guest_device_id IS NOT NULL) OR (principal_type = 'SYSTEM' AND user_id IS NULL AND guest_device_id IS NULL)"
+      },
+      "FOREIGN KEY": {
+        "fk_usage_events_user_id_users": [
+          [
+            "user_id"
+          ],
+          "users",
+          [
+            "id"
+          ],
+          "RESTRICT"
+        ],
+        "fk_usage_events_guest_device_id_guest_devices": [
+          [
+            "guest_device_id"
+          ],
+          "guest_devices",
+          [
+            "id"
+          ],
+          "RESTRICT"
+        ],
+        "fk_usage_events_session_id_chat_sessions": [
+          [
+            "session_id"
+          ],
+          "chat_sessions",
+          [
+            "id"
+          ],
+          "RESTRICT"
+        ]
+      }
+    },
+    "usage_daily": {
+      "columns": [
+        "principal_type",
+        "principal_id",
+        "business_date",
+        "request_count",
+        "input_tokens",
+        "output_tokens",
+        "estimated_cost"
+      ],
+      "PRIMARY KEY": {
+        "pk_usage_daily": [
+          "principal_type",
+          "principal_id",
+          "business_date"
+        ]
+      },
+      "UNIQUE": {},
+      "INDEX": {},
+      "CHECK": {},
+      "FOREIGN KEY": {}
+    }
+  },
+  "cross_card": {
+    "case_term_labels": [
+      "fk_case_term_labels_term_id_psych_terms",
+      [
+        "term_id"
+      ],
+      "psych_terms",
+      [
+        "id"
+      ],
+      "RESTRICT"
+    ],
+    "scoring_runs": [
+      "fk_scoring_runs_statistics_set_id_statistics_sets",
+      [
+        "statistics_set_id"
+      ],
+      "statistics_sets",
+      [
+        "id"
+      ],
+      "RESTRICT"
+    ],
+    "scoring_items": [
+      "fk_scoring_items_term_id_psych_terms",
+      [
+        "term_id"
+      ],
+      "psych_terms",
+      [
+        "id"
+      ],
+      "RESTRICT"
+    ]
+  }
+}

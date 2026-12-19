@@ -1,0 +1,11 @@
+{
+  "schema_version": "card07b-audio-v1",
+  "file": "card07b_short.wav",
+  "generator": "local-flite-pinyin-tts",
+  "contains_real_personal_data": false,
+  "media_type": "audio/wav",
+  "byte_size": 87278,
+  "duration_ms": 2725,
+  "language": "zh",
+  "expected_text": "你好，这是语音识别测试。"
+}

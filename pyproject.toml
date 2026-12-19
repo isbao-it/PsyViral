@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bao-kuan-xin-fa"
+version = "0.1.0"
+description = "爆款心法后端"
+requires-python = ">=3.11"
+dependencies = [
+  "alembic",
+  "argon2-cffi==25.1.0",
+  "apscheduler",
+  "fastapi",
+  "faster-whisper==1.2.1",
+  "httpx",
+  "opencc-python-reimplemented==0.1.7",
+  "passlib[bcrypt]",
+  "pydantic>=2",
+  "pydantic-settings",
+  "pytest",
+  "pytest-asyncio",
+  "pytest-cov",
+  "python-jose[cryptography]",
+  "ruff",
+  "sqlalchemy>=2.0",
+  "uvicorn",
+]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "asr_real: 人工运行本地 faster-whisper medium 模型（首次会下载权重）",
+]
+# basetemp 固定在项目内：Windows 系统临时目录路径含中文（C:\Users\<user>\...）时，
+# pytest 退出清理会抛 PermissionError(WinError 5)，把临时目录放进项目里可绕开。
+# 注意：该路径按运行时 cwd 解析，测试须在项目根目录下执行；此目录已被 .gitignore 忽略。
+addopts = "-ra --basetemp=.pytest_tmp --import-mode=importlib -m \"not asr_real\""
+
+[tool.coverage.run]
+branch = false
+source = ["app"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false

@@ -1,0 +1,160 @@
+/*
+ * 13a 全局基础样式：reset、字体、焦点可见与通用控件外观。
+ * 这里只放跨组件复用的"壳"样式；布局类放各组件 scoped style。
+ * 颜色一律引用 tokens.css 的语义变量，值来源见 tokens.css 注释。
+ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei',
+    sans-serif;
+  font-size: var(--font-14);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+#app {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 键盘焦点必须可见（测试卡 §5 人工检查项）。禁止 outline:none。 */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+button {
+  font-family: inherit;
+}
+
+.btn {
+  border: 1px solid var(--color-line);
+  background: var(--color-panel);
+  color: var(--color-ink);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-xl);
+  font-size: var(--font-13);
+  cursor: pointer;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--color-hover);
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  color: var(--color-muted);
+  background: var(--color-panel-soft);
+}
+
+.btn-primary {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--color-accent-strong);
+}
+
+.btn-small {
+  font-size: var(--font-12);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+}
+
+.btn-ghost {
+  border: none;
+  background: transparent;
+  color: var(--color-muted);
+}
+
+.label {
+  font-size: var(--font-11);
+  letter-spacing: 1.3px;
+  color: var(--color-muted);
+  text-transform: uppercase;
+  margin-bottom: var(--space-3);
+}
+
+.tag {
+  display: inline-block;
+  font-size: var(--font-11);
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+.hintbox {
+  background: var(--color-hint-bg);
+  border: 1px solid var(--color-hint-line);
+  color: var(--color-hint-ink);
+  border-radius: var(--radius-lg);
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--font-12);
+}
+
+.card {
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-xl);
+  background: var(--color-panel);
+  padding: var(--space-3) var(--space-4);
+}
+
+.empty {
+  border: 1px dashed var(--color-line);
+  border-radius: var(--radius-xl);
+  color: var(--color-muted);
+  background: var(--color-panel-soft);
+  padding: var(--space-5);
+  font-size: var(--font-13);
+  text-align: center;
+}
+
+.field {
+  display: block;
+  margin-bottom: var(--space-3);
+  font-size: var(--font-12);
+  color: var(--color-muted);
+}
+
+.field input {
+  display: block;
+  width: 100%;
+  margin-top: var(--space-1);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  padding: var(--space-2) var(--space-3);
+  font-family: inherit;
+  font-size: var(--font-13);
+  color: var(--color-ink);
+  background: var(--color-panel);
+}
+
+.error-text {
+  color: var(--color-hot);
+  font-size: var(--font-12);
+  margin-top: var(--space-2);
+}
+
+.ok-text {
+  color: var(--color-success);
+  font-size: var(--font-12);
+  margin-top: var(--space-2);
+}

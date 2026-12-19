@@ -1,0 +1,537 @@
+{
+ "code": 0,
+ "data": {
+  "no_more": false,
+  "count": 20,
+  "list": [
+   {
+    "bvid": "BV119h16QEGD",
+    "aid": 117331611159154,
+    "cid": 42194108802,
+    "title": "斑铜",
+    "desc": "焚香，是东方人生活的仪式——传统线香与香具制作。",
+    "duration": 633,
+    "pubdate": 1790344800,
+    "ctime": 1790338654,
+    "stat": {
+     "view": 373438,
+     "like": 46449,
+     "coin": 18653,
+     "favorite": 4627,
+     "reply": 635,
+     "danmaku": 1267,
+     "share": 640,
+     "his_rank": 0,
+     "now_rank": 0
+    },
+    "owner": {
+     "mid": 3494349557992101,
+     "name": "归乡人山白",
+     "face": "https://i0.hdslb.com/bfs/face/653d82d6df100d75ce798bdff2cd3c9902847db0.jpg"
+    }
+   },
+   {
+    "bvid": "BV1y6au6UEJp",
+    "aid": 117329883109571,
+    "cid": 42184935168,
+    "title": "今天抄家 人民的兔娘",
+    "desc": "",
+    "duration": 644,
+    "pubdate": 1790312182,
+    "ctime": 1790312182,
+    "stat": {
+     "view": 2158254,
+     "like": 97057,
+     "coin": 20647,
+     "favorite": 24653,
+     "reply": 4085,
+     "danmaku": 3566,
+     "share": 5866,
+     "his_rank": 26,
+     "now_rank": 0
+    },
+    "owner": {
+     "mid": 16015678,
+     "name": "野生鱼白",
+     "face": "https://i1.hdslb.com/bfs/face/6237c423a25e6f6e79d78c738911e39c2d26bac9.jpg"
+    }
+   },
+   {
+    "bvid": "BV17BaA6dERY",
+    "aid": 117325252529597,
+    "cid": 42162064891,
+    "title": "【独家】《凡人修仙传之慕兰之战》第17集【总第193集】",
+    "desc": "每周六中午11:00，bilibili独家呈现",
+    "duration": 1711,
+    "pubdate": 1790391602,
+    "ctime": 1790253710,
+    "stat": {
+     "view": 1650889,
+     "like": 68914,
+     "coin": 92501,
+     "favorite": 12453,
+     "reply": 3051,
+     "danmaku": 43308,
+     "share": 705,
+     "his_rank": 0,
+     "now_rank": 0
+    },
+    "owner": {
+     "mid": 98627270,
+     "name": "哔哩哔哩国创",
+     "face": "https://i2.hdslb.com/bfs/face/ae8149db0fe146563cdbf7ff346eb9bb3dc25a12.jpg"
+    }
+   },
+   {
+    "bvid": "BV1wrh26SE8M",
+    "aid": 117331426544601,
+    "cid": 42192928920,
+    "title": "《提瓦特猪圈论》原神至冬7.1若娜瓦冰之女皇剧情看不懂？不明白为什么总造反？一个视频带你逐渐理解一切",
+    "desc": "本视频中猪圈的比喻仅为方便理解而用，无任何辱角色的意思。\n主要是为了方便大家理解原神至冬7.1乃至6年来原神故事中为什么提瓦特住民总在造反。\n《提瓦特猪圈论》是为了理解提瓦特人与天理矛盾所在的理论，关于世界观的部分其实我还是更相信“提瓦特鸡蛋论”，即由内而破是生命，由外而破是死亡。天理就是蛋壳，小鸡孵化出来的第一步就是啄破蛋壳，固然蛋壳外面有细菌有天敌，可小鸡终究不能一辈子待在鸡蛋里。而守护小鸡到破壳而出，就是蛋壳的使命。\n法涅斯等待的，就是小鸡啄破自己，破壳而出的那一天。\n关于若娜瓦相关及一系列高频问题",
+    "duration": 226,
+    "pubdate": 1790335728,
+    "ctime": 1790335728,
+    "stat": {
+     "view": 272631,
+     "like": 24998,
+     "coin": 2740,
+     "favorite": 5859,
+     "reply": 3281,
+     "danmaku": 314,
+     "share": 6154,
+     "his_rank": 0,
+     "now_rank": 0
+    },
+    "owner": {
+     "mid": 526710440,
+     "name": "梅林-愿世间再无战事",
+     "face": "https://i2.hdslb.com/bfs/face/3644d17e67c200eb189830ba7e7043f38b23420c.jpg"
+    }
+   },
+   {
+    "bvid": "BV1bZhQ6VEQK",
+    "aid": 117334345779145,
+    "cid": 42205905999,
+    "title": "罗素：为了阻止末日，可以先点燃一场战争吗？",
+    "desc": "为了阻止一场尚未发生的浩劫，我们究竟有没有权力，在今天先犯下真实的恶？\n参考资料：\n[1] CULTURE VULTURE RISES. Face to Face - Bertrand Russell (BBC)[EB/OL]. (2025-09-10). \n[2] RUSSELL B. The Ethics of War[J]. The International Journal of Ethics, 1915, 25(2): 127-142.\n[3] 伯特兰·罗素. 罗素自传（第二卷）[M/OL]. ",
+    "duration": 499,
+    "pubdate": 1790380800,
+    "ctime": 1790380424,
+    "stat": {
+     "view": 325476,
+     "like": 33761,
+     "coin": 1330,
+     "favorite": 4685,
+     "reply": 633,
+     "danmaku": 870,
+     "share": 217,
+     "his_rank": 0,
+     "now_rank": 0
+    },
+    "owner": {
+     "mid": 1208823126,
+     "name": "大圆镜科普",
+     "face": "https://i0.hdslb.com/bfs/face/9c34ee4b8041dd6f2139c52287c8d34a0a42f230.jpg"
+    }
+   },
+   {
+    "bvid": "BV1rYh76aEaV",
+    "aid": 117313122604272,
+    "cid": 42103210475,
+    "title": "查理斯《绝命糖猪-chalice》",
+    "desc": "",
+    "duration": 159,
+    "pubdate": 1790301600,
+    "ctime": 1790056482,
+    "stat": {
+     "view": 451697,
+     "like": 23756,
+     "coin": 3076,
+     "favorite": 2457,
+     "reply": 332,
+     "danmaku": 187,
+     "share": 1225,
+     "his_rank": 0,
+     "now_rank": 0
+    },
+    "owner": {
+     "mid": 19072897,
+     "name": "无奈の老王君",
+     "face": "https://i1.hdslb.com/bfs/face/01525bf74d4780adee002a8d5737482659ed0796.jpg"
+    }
+   },
+   {
+    "bvid": "BV1JSau6kEou",
+    "aid": 117329446835624,
+    "cid": 42180674663,
+    "title": "《以片换物- -洗剪吹》 再不疯狂就老了  借一场大笑，释放藏起来的自己。",
+    "desc": "-",
+    "duration": 119,
+    "pubdate": 1790305480,
+    "ctime": 1790305448,
+    "stat": {
+     "view": 456804,
+     "like": 57058,
+     "coin": 1457,
+     "favorite": 5669,
+     "reply": 1013,
+     "danmaku": 323,
+     "share": 742,
+     "his_rank": 0,
+     "now_rank": 0
+    },
+    "owner": {
+     "mid": 3745000254868957,
+     "name": "拍照的阿甘",
+     "face": "https://i1.hdslb.com/bfs/face/d37a72bb0bcc8cddc13ad1c15031cd7db4b396d2.jpg"
+    }
+   },
+   {
+    "bvid": "BV1ZQau63EUf",
+    "aid": 117329497295788,
+    "cid": 42164027811,
+    "title": "2026 热 梗 年 度 总 结 ！！！【上】",
+    "desc": "简介：一年一度盛会！46个梗你都找到了吗？",
+    "duration": 228,
+    "pubdate": 1790307095,
+    "ctime": 1790306396,
+    "stat": {
+     "view": 751350,
+     "like": 79244,
+     "coin": 8906,
+     "favorite": 10975,
+     "reply": 737,
+     "danmaku": 985,
+     "share": 3209,
+     "his_rank": 95,
+     "now_rank": 0
+    },
+    "owner": {
+     "mid": 90361813,
+     "name": "三十六贱笑",
+     "face": "https://i1.hdslb.com/bfs/face/4d8544c34eeca531793de4ade8abfa3d8dc7ae08.jpg"
+    }
+   },
+   {
+    "bvid": "BV1jLhU6LECQ",
+    "aid": 117332483509061,
+    "cid": 42199811207,
+    "title": "收手机这一块",
+    "desc": "-",
+    "duration": 222,
+    "pubdate": 1790352333,
+    "ctime": 1790352333,
+    "stat": {
+     "view": 457435,
+     "like": 42042,
+     "coin": 1656,
+     "favorite": 4124,
+     "reply": 1046,
+     "danmaku": 969,
+     "share": 638,
+     "his_rank": 0,
+     "now_rank": 0
+    },
+    "owner": {
+     "mid": 373388923,
+     "name": "脱缰凯Kk",
+     "face": "https://i1.hdslb.com/bfs/face/1367615bfd41b079eae1ac1225dbefcc260acbbb.jpg"
+    }
+   },
+   {
+    "bvid": "BV13Dem6VEhn",
+    "aid": 117291362551007,
+    "cid": 41999862754,
+    "title": "【剧情】长生契（2026）02【方逸伦 / 谢可寅】",
+    "desc": "《长生契》讲述了宁长樾与宋亦秋跨越三千年的深沉羁绊。他们在无尽时光中相守，遍历人间烟火，成为彼此唯一的坐标。步入现代，他们开始重新审视永恒的意义，在追寻内心归宿时，一段被漫长岁月尘封的过往与复杂的未解之缘逐渐浮现。面对历史的涟漪与当下的波澜，他们必须做出关于爱与归宿的最终抉择，完成一场与时间和自我的对话。",
+    "duration": 1206,
+    "pubdate": 1790222403,
+    "ctime": 1790145773,
+    "stat": {
+     "view": 827758,
+     "like": 3933,
+     "coin": 1103,
+     "favorite": 1112,
+     "reply": 411,
+     "danmaku": 4180,
+     "share": 181,
+     "his_rank": 0,
+     "now_rank": 0
+    },
+    "owner": {
+     "mid": 4856007,
+     "name": "迷影社",
+     "face": "https://i0.hdslb.com/bfs/face/c6d1a6222df921bcd8a7fc1c39efa35eb29ef163.jpg"
+    }
+   },
+   {
+    "bvid": "BV1wLaP6hEJw",
+    "aid": 117324581444131,
+    "cid": 42157018351,
+    "title": "我，跑酷",
+    "desc": "-",
+    "duration": 70,
+    "pubdate": 1790231112,
+    "ctime": 1790231112,
+    "stat": {
+     "view": 1828155,
+     "like": 81394,
+     "coin": 881,
+     "favorite": 6397,
+     "reply": 1454,
+     "danmaku": 389,
+     "share": 427,
+     "his_rank": 0,
+     "now_rank": 0
+    },
+    "owner": {
+     "mid": 389554977,
+     "name": "Wh1te_XX",
+     "face": "https://i0.hdslb.com/bfs/face/134a0d8b48581c0d6779ba183d83a9936dda6e3a.jpg"
+    }
+   },
+   {
+    "bvid": "BV1tsaN6VEuM",
+    "aid": 117325906839325,
+    "cid": 42166388946,
+    "title": "弹 性 势 能 豌 豆",
+    "desc": "制作：@童话小责  \n感谢：@致明笑笑   帮忙\nBGM：@Waterflame音乐   【Waterflame】Glorious Morning 2 Av832265510",
+    "duration": 379,
+    "pubdate": 1790251597,
+    "ctime": 1790251598,
+    "stat": {
+     "view": 1443867,
+     "like": 52416,
+     "coin": 1066,
+     "favorite": 3901,
+     "reply": 802,
+     "danmaku": 976,
+     "share": 559,
+     "his_rank": 0,
+     "now_rank": 0
+    },
+    "owner": {
+     "mid": 124524440,
+     "name": "童话小责",
+     "face": "https://i2.hdslb.com/bfs/face/26136a9629c704fd70559c925a5f020a487fe6fb.jpg"
+    }
+   },
+   {
+    "bvid": "BV1Lfau6iEYQ",
+    "aid": 117329413280941,
+    "cid": 42180348938,
+    "title": "峰哥亡命越南，胡志明一日吃逛vlog",
+    "desc": "峰哥亡命全球系列，每月25号更新，敬请持续关注！",
+    "duration": 1591,
+    "pubdate": 1790305684,
+    "ctime": 1790305684,
+    "stat": {
+     "view": 1004065,
+     "like": 26036,
+     "coin": 7960,
+     "favorite": 8835,
+     "reply": 3195,
+     "danmaku": 12955,
+     "share": 8148,
+     "his_rank": 0,
+     "now_rank": 0
+    },
+    "owner": {
+     "mid": 35847683,
+     "name": "峰哥亡命天涯",
+     "face": "https://i2.hdslb.com/bfs/face/ae439693d6fd79a55b1b5f935ed6474ae6fba35b.jpg"
+    }
+   },
+   {
+    "bvid": "BV1D2aM6REtv",
+    "aid": 117328255653543,
+    "cid": 42176940203,
+    "title": "最能吃的皮肤转场——大虫子",
+    "desc": "BGM:REVENGE×复仇",
+    "duration": 119,
+    "pubdate": 1790287417,
+    "ctime": 1790287417,
+    "stat": {
+     "view": 780258,
+     "like": 32944,
+     "coin": 5771,
+     "favorite": 6107,
+     "reply": 625,
+     "danmaku": 236,
+     "share": 1738,
+     "his_rank": 0,
+     "now_rank": 0
+    },
+    "owner": {
+     "mid": 442897464,
+     "name": "太阳别出来我要睡了",
+     "face": "https://i0.hdslb.com/bfs/face/aca3b769e0519d3a12f77066d77f88db1b5656ac.jpg"
+    }
+   },
+   {
+    "bvid": "BV1J8ag6LEkv",
+    "aid": 117329346234139,
+    "cid": 42180152423,
+    "title": "【新宿决战】阿伟VS杰哥",
+    "desc": "原版作者:NinjaristicNinja\n终于肝出来了",
+    "duration": 91,
+    "pubdate": 1790303938,
+    "ctime": 1790303939,
+    "stat": {
+     "view": 741562,
+     "like": 62991,
+     "coin": 4683,
+     "favorite": 16678,
+     "reply": 2231,
+     "danmaku": 305,
+     "share": 12345,
+     "his_rank": 0,
+     "now_rank": 0
+    },
+    "owner": {
+     "mid": 13641305,
+     "name": "增殖的发呆",
+     "face": "https://i2.hdslb.com/bfs/face/1d24a11cfdc603f4b63f0aa0301279daad17e931.jpg"
+    }
+   },
+   {
+    "bvid": "BV1veh16vEF7",
+    "aid": 117331896306018,
+    "cid": 42195225674,
+    "title": "一枪打爆百吨炸药秒杀巨鸟！鲸鱼落入火山变熔岩巨鲲！渔力全开2",
+    "desc": "感谢大家观看我的游戏视频\n在这里大家可以看到各种有趣的视频！\n喜欢我视频的话，别忘了点个赞和关注哟！",
+    "duration": 1526,
+    "pubdate": 1790342876,
+    "ctime": 1790342876,
+    "stat": {
+     "view": 349080,
+     "like": 28826,
+     "coin": 10417,
+     "favorite": 14073,
+     "reply": 1146,
+     "danmaku": 3604,
+     "share": 448,
+     "his_rank": 0,
+     "now_rank": 0
+    },
+    "owner": {
+     "mid": 2006034,
+     "name": "吊德斯DioDes",
+     "face": "https://i0.hdslb.com/bfs/face/731b288e385906e0a83707a02656c8857e543056.jpg"
+    }
+   },
+   {
+    "bvid": "BV1hcaK6UExz",
+    "aid": 117325772690859,
+    "cid": 42151642084,
+    "title": "回村找带我上山的狗！我在中国最奇妙也最伤心的故事...",
+    "desc": "你有没有试过回到一个地方，想重温一段完美的经历，却发现一切都回不去了？\n去年，我在广西旅行时，偶遇了一只本地村狗。她一路带着我爬上山顶，看了一场日出。那段经历像做梦一样，所以六个月后，我带着相机再次回来，想重新找到她，也想沿着当时的山路和她再走一遍。\n可这一次，天气变了，眼前的风景不一样了，而她，也早已有了自己的生活。\n其实，我执着于复刻那个清晨，还有一个更私人的原因。为什么我会对这只狗、对这个地方如此难以割舍？我追寻的，早已不只是一片漂亮的风景，或下一张照片。\n和我一起重返那座山，也一起看看，为什么有些",
+    "duration": 764,
+    "pubdate": 1790249538,
+    "ctime": 1790249538,
+    "stat": {
+     "view": 611735,
+     "like": 24218,
+     "coin": 10689,
+     "favorite": 6043,
+     "reply": 1584,
+     "danmaku": 2571,
+     "share": 1199,
+     "his_rank": 0,
+     "now_rank": 0
+    },
+    "owner": {
+     "mid": 3546559465654866,
+     "name": "Craig也叫快克",
+     "face": "https://i0.hdslb.com/bfs/face/81efa9a6b4cd4ce685c67039fdc24697a25bc7f6.jpg"
+    }
+   },
+   {
+    "bvid": "BV1Ycag6NEmc",
+    "aid": 117329597892766,
+    "cid": 42182181824,
+    "title": "躲闪摇究极进化闪身步",
+    "desc": "《实践与应用》",
+    "duration": 38,
+    "pubdate": 1790308034,
+    "ctime": 1790308034,
+    "stat": {
+     "view": 2057428,
+     "like": 102227,
+     "coin": 1346,
+     "favorite": 5921,
+     "reply": 709,
+     "danmaku": 271,
+     "share": 1624,
+     "his_rank": 0,
+     "now_rank": 0
+    },
+    "owner": {
+     "mid": 1813173223,
+     "name": "王七叶-",
+     "face": "https://i1.hdslb.com/bfs/face/78728942da61180ff0393908e24ded29dc55c6ca.jpg"
+    }
+   },
+   {
+    "bvid": "BV1eNaA6EEmi",
+    "aid": 117325554519720,
+    "cid": 42164291084,
+    "title": "【独家】《罗小黑战记 学前篇》定档10月30日",
+    "desc": "跟小黑一起学读书~",
+    "duration": 62,
+    "pubdate": 1790308802,
+    "ctime": 1790246771,
+    "stat": {
+     "view": 435785,
+     "like": 20429,
+     "coin": 8351,
+     "favorite": 3279,
+     "reply": 4407,
+     "danmaku": 2599,
+     "share": 10151,
+     "his_rank": 0,
+     "now_rank": 0
+    },
+    "owner": {
+     "mid": 98627270,
+     "name": "哔哩哔哩国创",
+     "face": "https://i2.hdslb.com/bfs/face/ae8149db0fe146563cdbf7ff346eb9bb3dc25a12.jpg"
+    }
+   },
+   {
+    "bvid": "BV1YgaN6XEXz",
+    "aid": 117326393380599,
+    "cid": 42169663835,
+    "title": "那是你心电图！！！",
+    "desc": "-",
+    "duration": 138,
+    "pubdate": 1790259276,
+    "ctime": 1790259276,
+    "stat": {
+     "view": 314973,
+     "like": 56485,
+     "coin": 5247,
+     "favorite": 13038,
+     "reply": 727,
+     "danmaku": 625,
+     "share": 752,
+     "his_rank": 0,
+     "now_rank": 0
+    },
+    "owner": {
+     "mid": 3706958018251501,
+     "name": "晓雷君",
+     "face": "https://i1.hdslb.com/bfs/face/2a0ff11dd66f3f316e1a7eea37d36a33b6a5db41.jpg"
+    }
+   }
+  ]
+ },
+ "_source": {
+  "endpoint": "/x/web-interface/popular",
+  "params": {
+   "ps": 20,
+   "pn": 1
+  },
+  "note": "字段名与类型逐字来自真实匿名响应，禁手搓；热点条目无顶层 play（播放量在 stat.view）"
+ }
+}

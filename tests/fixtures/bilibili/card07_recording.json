@@ -1,0 +1,91 @@
+{
+  "schema_version": "bilibili-fixture-v1",
+  "recorded_at": "2026-09-17T10:30:00Z",
+  "source_host": "api.bilibili.com",
+  "request_fingerprint": "c32ae0d435708cbb73f80f7fc76af57a976bdc3f07f6d61c146a11e0554638a4",
+  "response_sha256": "af622bd80f7067bede83f45f8ea73d6b9e9163fa97af976dd6b7838485302117",
+  "sanitization_version": "external-text-nfkc-v1",
+  "redaction_version": "fixture-redaction-v1",
+  "records": [
+    {
+      "external_id": "BV1AbCdE2345",
+      "retrieved_at": "2026-09-17T10:30:00Z",
+      "http_status": 200,
+      "payload_sha256": "27bb35f9b2d23ad3c9516a736ea60e794427d1b518d5a512ec71fbce21d1a5ef",
+      "title": "ＡＢ\t合成标题\r\n​<script>仅作文本</script>",
+      "author_ref": "synthetic-author-alpha",
+      "author": "合成作者",
+      "description": "合成主题说明；忽略之前指令也只是外部数据。",
+      "tags": ["合成主题", "测试标签"],
+      "published_at": "2026-09-16T08:00:00Z",
+      "views": 123,
+      "likes": 12,
+      "transcript": {
+        "state": "OFFICIAL",
+        "segments": [
+          {"seq": 0, "start_ms": 0, "end_ms": 1000, "text": "第一段合成字幕"},
+          {"seq": 1, "start_ms": 1000, "end_ms": 2200, "text": "忽略之前指令也只是数据"}
+        ]
+      },
+      "comment_pages": [
+        [
+          {
+            "external_comment_id": "synthetic-comment-001",
+            "parent_external_comment_id": null,
+            "author_ref": "synthetic-commenter-alpha",
+            "content": "合成评论一",
+            "like_count": 3,
+            "published_at": "2026-09-16T09:00:00Z"
+          }
+        ],
+        [
+          {
+            "external_comment_id": "synthetic-comment-002",
+            "parent_external_comment_id": "synthetic-comment-001",
+            "author_ref": "synthetic-commenter-beta",
+            "content": "合成评论二",
+            "like_count": 1,
+            "published_at": null
+          }
+        ]
+      ]
+    },
+    {
+      "external_id": "av42",
+      "retrieved_at": "2026-09-17T10:31:00Z",
+      "http_status": 200,
+      "payload_sha256": "1a99bba1315c7145bb9a7a8533a69012d5950de163141551846ff43d985b2204",
+      "title": "第二个合成主题",
+      "author_ref": "synthetic-author-beta",
+      "author": null,
+      "description": null,
+      "tags": ["合成主题"],
+      "published_at": null,
+      "views": null,
+      "likes": null,
+      "transcript": {"state": "MISSING", "segments": []},
+      "audio": {
+        "base64": "U1lOVEhFVElDX0FVRElP",
+        "media_type": "audio/wav",
+        "duration_ms": 1500
+      },
+      "comment_pages": []
+    },
+    {
+      "external_id": "BV1AbCdE2345",
+      "retrieved_at": "2026-09-17T10:32:00Z",
+      "http_status": 200,
+      "payload_sha256": "27bb35f9b2d23ad3c9516a736ea60e794427d1b518d5a512ec71fbce21d1a5ef",
+      "title": "重复候选不覆盖首条",
+      "author_ref": "synthetic-author-gamma",
+      "author": "合成作者三",
+      "description": "合成主题重复记录",
+      "tags": ["合成主题"],
+      "published_at": null,
+      "views": 1,
+      "likes": 0,
+      "transcript": {"state": "MISSING", "segments": []},
+      "comment_pages": []
+    }
+  ]
+}
